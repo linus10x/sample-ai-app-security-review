@@ -143,6 +143,12 @@ jobs:
         with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      # exploit-job.sh runs vitest inside v0 with that tag's Playwright, not the PR root's.
+      - name: Install browsers for the v0 tag Playwright
+        working-directory: v0
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
       - uses: supabase/setup-cli@v3
         with: { version: "2.119.0" }
       - name: Start Supabase and stripe-mock
